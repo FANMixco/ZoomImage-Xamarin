@@ -1,9 +1,7 @@
-﻿<metadata>
-  <!--
-  This sample removes the class: android.support.v4.content.AsyncTaskLoader.LoadTask:
-  <remove-node path="/api/package[@name='android.support.v4.content']/class[@name='AsyncTaskLoader.LoadTask']" />
-  
-  This sample removes the method: android.support.v4.content.CursorLoader.loadInBackground:
-  <remove-node path="/api/package[@name='android.support.v4.content']/class[@name='CursorLoader']/method[@name='loadInBackground']" />
-  -->
+<metadata>
+  <attr path="/api/package[@name='com.jsibbold.zoomage']/interface[@name='ZoomageView.OnDoubleTapListener']/method[@name='onDoubleTap']/parameter[1]" name="name">view</attr>
+  <attr path="/api/package[@name='com.jsibbold.zoomage']/interface[@name='ZoomageView.OnDoubleTapListener']/method[@name='onDoubleTap']/parameter[2]" name="name">zoomEnabled</attr>
+  <attr path="/api/package[@name='com.jsibbold.zoomage']/interface[@name='ZoomageView.OnScaleChangeListener']/method[@name='onScaleChanged']/parameter[1]" name="name">scaleFactor</attr>
+  <!-- AutoResetMode is a source-only IntDef. Keep its constants and parser. -->
+  <remove-node path="/api/package[@name='com.jsibbold.zoomage']/interface[@name='AutoResetMode']/implements[@name='java.lang.annotation.Annotation']" />
 </metadata>

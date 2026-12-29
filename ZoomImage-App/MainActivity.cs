@@ -1,6 +1,6 @@
-﻿using Android.Content;
+using Android.Content;
 using Android.OS;
-using Android.Runtime;
+using Android.Util;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.App;
@@ -9,7 +9,7 @@ using Com.Jsibbold.Zoomage;
 
 namespace ZoomImage_App
 {
-    [Android.App.Activity(Label = "@string/app_name", Theme = "@style/AppTheme", MainLauncher = true)]
+    [Android.App.Activity(Label = "@string/app_name", Theme = "@style/AppTheme", MainLauncher = true, Exported = true)]
     public partial class MainActivity : AppCompatActivity, View.IOnClickListener, CompoundButton.IOnCheckedChangeListener
     {
         private ZoomageView demoView;
@@ -19,25 +19,27 @@ namespace ZoomImage_App
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
-            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
             SetContentView(Resource.Layout.activity_main);
             demoView = FindViewById<ZoomageView>(Resource.Id.demoView);
+            demoView.ScaleChange += (_, e) => Title = $"Zoomage {e.ScaleFactor:0.00}×";
+            demoView.DoubleTap += (_, e) => Log.Debug("Zoomage", $"Double tap, zoom enabled = {e.ZoomEnabled}");
             PrepareOptions();
         }
 
-        public override bool OnPrepareOptionsMenu(IMenu menu)
+        public override bool OnCreateOptionsMenu(IMenu menu)
         {
             MenuInflater.Inflate(Resource.Menu.options_menu, menu);
-            return base.OnPrepareOptionsMenu(menu);
+            return true;
         }
 
         public override bool OnOptionsItemSelected(IMenuItem item)
         {
+            if (item.ItemId != Resource.Id.options_menu) return base.OnOptionsItemSelected(item);
             if (!optionsDialog.IsShowing)
             {
                 optionsDialog.Show();
             }
-            return base.OnOptionsItemSelected(item);
+            return true;
         }
 
         private void PrepareOptions()
@@ -68,13 +70,6 @@ namespace ZoomImage_App
             switchView.SetOnCheckedChangeListener(this);
             switchView.Checked = state;
         }
-        public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
-        {
-            Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-
-            base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-        }
-
         public void OnClick(View v)
         {
             if (v.Id == Resource.Id.reset)
@@ -100,24 +95,12 @@ namespace ZoomImage_App
 
         public void OnCheckedChanged(CompoundButton buttonView, bool isChecked)
         {
-            switch (buttonView.Id)
-            {
-                case Resource.Id.zoomable:
-                    demoView.Zoomable = isChecked;
-                    break;
-                case Resource.Id.translatable:
-                    demoView.Translatable = isChecked;
-                    break;
-                case Resource.Id.restrictBounds:
-                    demoView.RestrictBounds = isChecked;
-                    break;
-                case Resource.Id.animateOnReset:
-                    demoView.AnimateOnReset = isChecked;
-                    break;
-                case Resource.Id.autoCenter:
-                    demoView.AutoCenter = isChecked;
-                    break;
-            }
+            int id = buttonView.Id;
+            if (id == Resource.Id.zoomable) demoView.Zoomable = isChecked;
+            else if (id == Resource.Id.translatable) demoView.Translatable = isChecked;
+            else if (id == Resource.Id.restrictBounds) demoView.RestrictBounds = isChecked;
+            else if (id == Resource.Id.animateOnReset) demoView.AnimateOnReset = isChecked;
+            else if (id == Resource.Id.autoCenter) demoView.AutoCenter = isChecked;
         }
     }
 }

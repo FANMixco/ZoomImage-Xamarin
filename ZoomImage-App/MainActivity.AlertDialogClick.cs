@@ -1,7 +1,6 @@
-﻿using Android.Content;
+using Android.Content;
 using Com.Jsibbold.Zoomage;
-using Java.Interop;
-using System;
+
 
 namespace ZoomImage_App
 {
@@ -15,42 +14,11 @@ namespace ZoomImage_App
                 this.demoView = demoView;
             }
 
-            public JniManagedPeerStates JniManagedPeerState => throw new NotImplementedException();
-
-            public void Disposed()
-            {
-
-            }
-
-            public void DisposeUnlessReferenced()
-            {
-
-            }
-
-            public void Finalized()
-            {
-
-            }
-
             public void OnClick(IDialogInterface dialog, int which)
             {
                 demoView.AutoResetMode = which;
             }
 
-            public void SetJniIdentityHashCode(int value)
-            {
-
-            }
-
-            public void SetJniManagedPeerState(JniManagedPeerStates value)
-            {
-
-            }
-
-            public void SetPeerReference(JniObjectReference reference)
-            {
-
-            }
         }
     }
 }

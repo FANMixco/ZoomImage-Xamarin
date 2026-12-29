@@ -1,5 +1,35 @@
 # ZoomImage-Xamarin
-A simple pinch-to-zoom ImageView binding library for Xamarin.Android with an emphasis on a smooth and natural feel, based on: https://github.com/jsibbold/zoomage
+
+Version 1.4.0-preview.1 binds the [Zoomage fork](https://github.com/FANMixco/zoomage)
+for .NET 11 Android 37 with a minimum Android API of 24. It preserves the
+Com.Jsibbold.Zoomage namespace and the original XML view name.
+The original [Zoomage](https://github.com/jsibbold/zoomage) is by Jeffrey Sibbold.
+
+## Build locally
+
+With the .NET 11 Android workload installed, run the following from the repository root.
+
+    dotnet build ZoomImage-Xamarin.sln -c Debug
+    dotnet pack ZoomImage-Xamarin/ZoomImage-Xamarin.csproj -c Release
+
+Add ZoomImage-Xamarin/bin/Release as a local NuGet source and select the preview
+package. The new AAR is included. Do not reference a second copy in the app.
+The archived 1.3.1 AAR is excluded from the build.
+
+To refresh the Java code, build :zoomage:assembleRelease in the fork and copy
+zoomage/build/outputs/aar/zoomage-release.aar to
+ZoomImage-Xamarin/Jars/zoomage-1.4.0-preview.1.aar before packing.
+Update the AAR filename and package version together for a new release.
+
+## Gesture events
+
+    var image = FindViewById<Com.Jsibbold.Zoomage.ZoomageView>(Resource.Id.myZoomageView);
+    image.ScaleChange += (_, e) => Title = $"Zoom {e.ScaleFactor:0.00}×";
+    image.DoubleTap += (_, e) => Android.Util.Log.Debug("Zoomage", $"Zoom enabled = {e.ZoomEnabled}");
+
+ScaleFactor is relative to the image at rest. DoubleTap fires even with
+double-tap zoom disabled. With restricted bounds, outward drags at an edge
+can pass to the parent scroll view.
 
 |Latest Release|Downloads|
 |:------------:|:------------:|
